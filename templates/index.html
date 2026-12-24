@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d12">
+  <title>PassGuard — Password Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"><span></span><span></span><span></span></span><span>PASS<span class="accent">GUARD</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> LOCAL SECURITY WORKSPACE <span class="version">v1.0</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL SECURITY TOOLKIT</div>
+      <h1>Make your passwords<br><span class="gradient-text">hard to crack.</span></h1>
+      <p class="hero-copy">Evaluate password strength, understand security gaps, and check known breach exposure — privately.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel analyzer-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">01 / ANALYZER</div><h2>Password assessment</h2></div>
+          <span class="privacy-pill"><span class="live-dot"></span> PRIVATE BY DESIGN</span>
+        </div>
+        <label class="field-label" for="password">ENTER PASSWORD</label>
+        <div class="password-field">
+          <input id="password" type="password" autocomplete="new-password" placeholder="Type a password to analyze…" maxlength="1024">
+          <button class="visibility-btn" id="toggleVisibility" type="button" aria-label="Show password">SHOW</button>
+        </div>
+        <div class="field-note"><span class="lock-icon">▣</span> Analyzed locally. Your password is never saved.</div>
+        <div class="strength-block">
+          <div class="strength-top"><span class="field-label">STRENGTH LEVEL</span><strong id="strengthLabel" class="strength-value muted">WAITING</strong></div>
+          <div class="meter"><span id="meterFill"></span></div>
+          <div class="meter-caption"><span id="scoreLabel">0 / 5 rules passed</span><span id="lengthLabel">0 characters</span></div>
+        </div>
+        <div class="subheading"><span>SECURITY REQUIREMENTS</span><span class="subheading-line"></span></div>
+        <div id="checks" class="checks-grid">
+          <div class="check-item pending"><span class="check-icon">·</span> At least 12 characters</div>
+          <div class="check-item pending"><span class="check-icon">·</span> Lowercase letter</div>
+          <div class="check-item pending"><span class="check-icon">·</span> Uppercase letter</div>
+          <div class="check-item pending"><span class="check-icon">·</span> Number</div>
+          <div class="check-item pending"><span class="check-icon">·</span> Symbol</div>
+        </div>
+        <div class="actions">
+          <button id="analyzeBtn" class="btn btn-primary" type="button"><span>ANALYZE PASSWORD</span><span>↗</span></button>
+          <button id="clearBtn" class="btn btn-quiet" type="button">CLEAR</button>
+        </div>
+        <div id="tipsBox" class="tips-box hidden" aria-live="polite"></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel insight-panel">
+          <div class="section-kicker">02 / SECURITY INSIGHT</div>
+          <h2>Know your<br>exposure.</h2>
+          <p>Strength is only one part of password security. Check whether a password has appeared in known data breaches.</p>
+          <div class="insight-stat"><span class="stat-icon">⌁</span><div><strong id="entropyValue">—</strong><small>ESTIMATED ENTROPY · BITS</small></div></div>
+          <button id="breachBtn" class="btn btn-outline" type="button">CHECK BREACH EXPOSURE <span>↗</span></button>
+          <div id="breachResult" class="breach-result" aria-live="polite">Breach check runs only when you request it.</div>
+          <div class="api-note"><span class="tiny-shield">◇</span> Uses HIBP k-anonymity. Only a partial hash prefix is sent — never the password or full hash.</div>
+        </div>
+
+        <div class="panel generator-panel">
+          <div class="section-kicker">03 / GENERATOR</div>
+          <div class="generator-title"><h2>Passphrase lab</h2><span class="new-tag">EXTRA</span></div>
+          <p>Create a memorable phrase using secure random selection.</p>
+          <div class="generator-controls"><label for="wordCount">WORDS</label><select id="wordCount"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><button id="generateBtn" type="button" class="generate-btn">GENERATE ↗</button></div>
+          <div id="passphraseOutput" class="passphrase-output">Your phrase will appear here</div>
+          <button id="copyBtn" type="button" class="copy-btn" disabled>COPY PHRASE</button>
+        </div>
+      </aside>
+    </section>
+    <footer><span>PASSGUARD <span class="footer-dot">●</span> BUILT WITH PYTHON</span><span>LOCALHOST ONLY · NO PASSWORD STORAGE</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
